@@ -20,8 +20,9 @@
 window.SITE = {
   person: {
     name: 'Jorge Talavera',
-    // Correo opcional: si lo pones aquí aparece un botón en Contacto. Vacío = no se muestra.
+    // Correo opcional: si lo pones aquí aparece en Contacto. Vacío = no se muestra.
     email: '',
+    photo: 'img/perfil/jorge-color.webp',
     kicker: {
       es: 'Ingeniero · Mantenimiento industrial y diseño mecánico',
       en: 'Engineer · Industrial maintenance and mechanical design'
@@ -29,13 +30,15 @@ window.SITE = {
   },
 
   // Maqueta 3D de la portada: 'avion' (estructura de balsa), 'fabrica' (mini planta) o '' para ninguna.
+  // version: súbela junto con los ?v= de los HTML cuando cambies css/ o js/.
   hero: {
     model: 'avion',
-    version: '20261116-6'
+    version: '20261127-1'
   },
 
   links: [
     { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/in/jorge-talavera11/' },
+    { label: 'GrabCAD', icon: 'grabcad', href: 'https://grabcad.com/jorge.talavera-3' },
     { label: 'YouTube', icon: 'youtube', href: 'https://youtube.com/@George_tala11' }
   ],
 
@@ -48,7 +51,6 @@ window.SITE = {
     soft: { es: 'Software', en: 'Software' }
   },
 
-  // icon: cad, sim, wrench, team, code
   skills: [
     { icon: 'cad', tags: ['mec'],
       title: { es: 'Diseño mecánico y CAD', en: 'Mechanical design and CAD' },
@@ -70,6 +72,7 @@ window.SITE = {
   projects: [
     {
       id: 'gemelo-digital',
+      featured: true, // sale grande arriba de la cuadrícula
       tags: ['mant', 'soft'],
       year: 2026,
       title: { es: 'Gemelo digital de mantenimiento', en: 'Maintenance digital twin' },

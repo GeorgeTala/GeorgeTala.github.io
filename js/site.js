@@ -1,28 +1,31 @@
-/* Lógica del sitio: idioma, portada y página de proyecto. El contenido está en data.js. */
+/* Lógica del sitio: idioma, tema, portada con maqueta 3D y página de proyecto. El contenido está en data.js. */
 (function () {
   'use strict';
   document.documentElement.classList.add('js');
 
   var S = window.SITE;
-  var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var UI = {
     es: {
       skip: 'Saltar al contenido',
       nSkills: 'Habilidades', nProjects: 'Proyectos', nContact: 'Contacto',
       langLabel: 'Idioma',
+      themeDark: 'Oscuro', themeLight: 'Claro',
+      themeToDark: 'Cambiar a tema oscuro', themeToLight: 'Cambiar a tema claro',
       seeWork: 'Ver proyectos', getInTouch: 'Contacto',
-      skillsEyebrow: 'Habilidades',
-      skillsLead: 'Con lo que trabajo todos los días, entre la mecánica, el mantenimiento y el software.',
+      modelNote: 'Maqueta 3D. Arrástrala para girarla o cambia entre avión y fábrica.',
+      modelLabel: 'Elegir maqueta', avion: 'Avión', fabrica: 'Fábrica',
+      skillsTitle: 'Habilidades',
+      skillsLead: 'Entre la mecánica, el mantenimiento y el software.',
       projectsTitle: 'Proyectos',
-      projectsSub: function (n, a, b) { return n + ' proyectos de ' + a + ' a ' + b + ', de la aeronáutica al mantenimiento industrial.'; },
       all: 'Todos',
       filterLabel: 'Filtrar proyectos por categoría',
-      modelLabel: 'Elegir maqueta', avion: 'Avión', fabrica: 'Fábrica',
-      view: 'Ver proyecto',
+      demoNote: 'Con demo en vivo.',
+      cadSmall: 'Biblioteca CAD', cadBig: 'Modelos en GrabCAD',
       contactTitle: 'Hablemos.',
-      contactSub: 'La forma más rápida de contactarme es por LinkedIn.',
+      contactSub: 'La forma más rápida de contactarme es por LinkedIn. Mis modelos CAD están en GrabCAD.',
       email: 'Correo',
+      toTop: 'Volver arriba',
       overview: 'Resumen', points: 'Resultados', features: 'Qué hace', specs: 'Ficha', gallery: 'Galería',
       context: 'Contexto', role: 'Rol', year: 'Año', discipline: 'Disciplina', categories: 'Categorías',
       next: 'Siguiente proyecto', back: 'Todos los proyectos',
@@ -32,18 +35,22 @@
       skip: 'Skip to content',
       nSkills: 'Skills', nProjects: 'Projects', nContact: 'Contact',
       langLabel: 'Language',
+      themeDark: 'Dark', themeLight: 'Light',
+      themeToDark: 'Switch to dark theme', themeToLight: 'Switch to light theme',
       seeWork: 'See my work', getInTouch: 'Get in touch',
-      skillsEyebrow: 'Skills',
-      skillsLead: 'What I work with every day, across mechanics, maintenance and software.',
+      modelNote: '3D model. Drag to turn it, or switch between aircraft and factory.',
+      modelLabel: 'Choose model', avion: 'Aircraft', fabrica: 'Factory',
+      skillsTitle: 'Skills',
+      skillsLead: 'Across mechanics, maintenance and software.',
       projectsTitle: 'Projects',
-      projectsSub: function (n, a, b) { return n + ' projects from ' + a + ' to ' + b + ', from aeronautics to industrial maintenance.'; },
       all: 'All',
       filterLabel: 'Filter projects by category',
-      modelLabel: 'Choose model', avion: 'Aircraft', fabrica: 'Factory',
-      view: 'View project',
+      demoNote: 'With a live demo.',
+      cadSmall: 'CAD library', cadBig: 'Models on GrabCAD',
       contactTitle: "Let's talk.",
-      contactSub: 'The quickest way to reach me is on LinkedIn.',
+      contactSub: 'The quickest way to reach me is on LinkedIn. My CAD models are on GrabCAD.',
       email: 'Email',
+      toTop: 'Back to top',
       overview: 'Overview', points: 'Results', features: 'What it does', specs: 'Specifications', gallery: 'Gallery',
       context: 'Context', role: 'Role', year: 'Year', discipline: 'Discipline', categories: 'Categories',
       next: 'Next project', back: 'All projects',
@@ -51,28 +58,26 @@
     }
   };
 
-  // Iconos de línea propios para las habilidades
-  var ICONS = {
-    cad: '<path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>',
-    sim: '<path d="M3 17c3 0 3-10 6-10s3 10 6 10 3-6 6-6"/><path d="M3 21h18"/>',
-    wrench: '<path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5a4 4 0 0 0-2-2Z"/><path d="m16.5 4.5 3 3"/>',
-    data: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
-    team: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 5.5 2.2 5.5 5.5"/>',
-    code: '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>'
-  };
-  // Logos de redes: Font Awesome Free (https://fontawesome.com), licencia CC BY 4.0
+  // Logos de LinkedIn y YouTube: Font Awesome Free (https://fontawesome.com), licencia CC BY 4.0.
+  // GrabCAD: icono de línea propio (un cubo).
   var BRANDS = {
     linkedin: '<svg viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"/></svg>',
-    youtube: '<svg viewBox="0 0 576 512" aria-hidden="true"><path fill="currentColor" d="M549.7 124.1C543.5 100.4 524.9 81.8 501.4 75.5 458.9 64 288.1 64 288.1 64S117.3 64 74.7 75.5C51.2 81.8 32.7 100.4 26.4 124.1 15 167 15 256.4 15 256.4s0 89.4 11.4 132.3c6.3 23.6 24.8 41.5 48.3 47.8 42.6 11.5 213.4 11.5 213.4 11.5s170.8 0 213.4-11.5c23.5-6.3 42-24.2 48.3-47.8 11.4-42.9 11.4-132.3 11.4-132.3s0-89.4-11.4-132.3zM232.2 337.6l0-162.4 142.7 81.2-142.7 81.2z"/></svg>'
+    youtube: '<svg viewBox="0 0 576 512" aria-hidden="true"><path fill="currentColor" d="M549.7 124.1C543.5 100.4 524.9 81.8 501.4 75.5 458.9 64 288.1 64 288.1 64S117.3 64 74.7 75.5C51.2 81.8 32.7 100.4 26.4 124.1 15 167 15 256.4 15 256.4s0 89.4 11.4 132.3c6.3 23.6 24.8 41.5 48.3 47.8 42.6 11.5 213.4 11.5 213.4 11.5s170.8 0 213.4-11.5c23.5-6.3 42-24.2 48.3-47.8 11.4-42.9 11.4-132.3 11.4-132.3s0-89.4-11.4-132.3zM232.2 337.6l0-162.4 142.7 81.2-142.7 81.2z"/></svg>',
+    grabcad: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.8 3.8 7.4v9.2L12 21.2l8.2-4.6V7.4L12 2.8Z"/><path d="M3.8 7.4 12 12l8.2-4.6M12 12v9.2"/></svg>'
   };
+  var ICON_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
+  var ICON_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8Z"/></svg>';
 
-  /* ---------- idioma ---------- */
-  function storedLang() { try { return localStorage.getItem('lang'); } catch (e) { return null; } }
-  function saveLang(l) { try { localStorage.setItem('lang', l); } catch (e) { /* sin almacenamiento */ } }
+  /* ---------- idioma y tema ---------- */
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function put(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* sin almacenamiento */ } }
   var params = new URLSearchParams(location.search);
-  var lang = params.get('lang') || storedLang() ||
+  var lang = params.get('lang') || get('lang') ||
     ((navigator.language || 'es').toLowerCase().indexOf('es') === 0 ? 'es' : 'en');
   if (lang !== 'es' && lang !== 'en') lang = 'es';
+  var qTheme = params.get('tema');
+  if (qTheme === 'claro' || qTheme === 'oscuro') document.documentElement.setAttribute('data-theme', qTheme);
+  function theme() { return document.documentElement.getAttribute('data-theme') === 'oscuro' ? 'oscuro' : 'claro'; }
 
   function t(v) {
     if (v == null) return '';
@@ -87,6 +92,22 @@
   }
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function safe(fn) { try { fn(); } catch (e) { if (window.console) console.error(e); } }
+
+  function renderThemeToggle() {
+    var b = $('#theme-toggle'); if (!b) return;
+    var dark = theme() === 'oscuro';
+    // muestra el tema al que se cambia
+    b.innerHTML = (dark ? ICON_SUN : ICON_MOON) + '<span>' + u(dark ? 'themeLight' : 'themeDark') + '</span>';
+    b.setAttribute('aria-label', u(dark ? 'themeToLight' : 'themeToDark'));
+  }
+  function bindTheme() {
+    var b = $('#theme-toggle'); if (!b) return;
+    b.addEventListener('click', function () {
+      var next = theme() === 'oscuro' ? 'claro' : 'oscuro';
+      document.documentElement.setAttribute('data-theme', next); put('tema', next); renderThemeToggle();
+    });
+  }
 
   function applyStatic() {
     document.documentElement.lang = lang;
@@ -95,17 +116,14 @@
       b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
     });
     var g = $('.lang'); if (g) g.setAttribute('aria-label', u('langLabel'));
-    var f = $('#footer-links');
-    if (f) f.innerHTML = S.links.map(function (l) {
-      return '<a href="' + esc(l.href) + '" target="_blank" rel="noopener" aria-label="' + esc(l.label) + '">' + (BRANDS[l.icon] || esc(l.label)) + '</a>';
-    }).join('');
+    renderThemeToggle();
   }
   function bindLang(render) {
     $$('.lang button').forEach(function (b) {
       b.addEventListener('click', function () {
         var l = b.getAttribute('data-lang');
         if (l === lang) return;
-        lang = l; saveLang(l); applyStatic(); render(false);
+        lang = l; put('lang', l); applyStatic(); render(false);
       });
     });
   }
@@ -128,15 +146,14 @@
 
   /* ---------- portada: maqueta 3D ---------- */
   var heroModel = null, heroInst = null;
-  function initHero(host) {
-    var H = S.hero || {};
+  function initHero() {
+    var H = S.hero || {}, stage = $('#hero-stage');
     // ?maqueta=avion | fabrica | no  permite elegir la inicial sin tocar data.js
     heroModel = params.get('maqueta') || H.model;
-    if (!heroModel || heroModel === 'no') { heroModel = null; return; }
-    host.classList.add('has-model');
+    if (!stage || !heroModel || heroModel === 'no') { var hb = $('#hero-bottom'); if (hb) hb.hidden = true; heroModel = null; return; }
     function go() {
       if (!window.Maqueta) return;
-      heroInst = window.Maqueta.mount(host, { model: heroModel });
+      heroInst = window.Maqueta.mount(stage, { model: heroModel, stage: true });
       if (heroInst) renderSwitch();
     }
     if (window.Maqueta) { go(); return; }
@@ -164,17 +181,11 @@
   /* ---------- portada ---------- */
   var activeFilter = 'all';
 
-  // Cada bloque se dibuja por separado: si uno falla, el resto de la página se sigue viendo.
-  function safe(fn) { try { fn(); } catch (e) { if (window.console) console.error(e); } }
-
   function renderHome(first) {
     var P = S.projects, person = S.person;
-
     safe(function () { $('#kicker').textContent = t(person.kicker); });
-    if (first) safe(function () { initHero($('#inicio')); });
-    else safe(renderSwitch);
-
-    safe(function () { renderSkills(); });
+    if (first) safe(initHero); else safe(renderSwitch);
+    safe(renderSkills);
     safe(function () { renderProjects(P); });
     safe(function () { renderContact(person); });
     document.title = person.name + (lang === 'es' ? ', ingeniero' : ', engineer');
@@ -182,14 +193,11 @@
 
   function renderSkills() {
     $('#skills-list').innerHTML = S.skills.map(function (s) {
-      return '<article class="skill"><div class="skill__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">' +
-        (ICONS[s.icon] || '') + '</svg></div><h3>' + esc(t(s.title)) + '</h3><p>' + esc(t(s.text)) + '</p>' + tagsHtml(s.tags) + '</article>';
+      return '<article class="skill"><h3><span class="mark" aria-hidden="true"></span>' + esc(t(s.title)) + '</h3><p>' + esc(t(s.text)) + '</p></article>';
     }).join('');
   }
 
   function renderProjects(P) {
-    var ys = P.map(function (p) { return p.year; }).filter(Boolean);
-    $('#projects-sub').textContent = u('projectsSub')(P.length, Math.min.apply(null, ys), Math.max.apply(null, ys));
     var counts = {};
     P.forEach(function (p) { (p.tags || []).forEach(function (k) { counts[k] = (counts[k] || 0) + 1; }); });
     var keys = Object.keys(S.categories).filter(function (k) { return counts[k]; })
@@ -202,27 +210,42 @@
         esc(c[1]) + '<span>' + c[2] + '</span></button>';
     }).join('');
 
-    $('#cards').innerHTML = P.map(function (p) {
+    var feat = P.filter(function (p) { return p.featured; })[0];
+    var fe = $('#feature');
+    if (feat) {
+      fe.href = projectUrl(feat);
+      fe.setAttribute('data-tags', (feat.tags || []).join(' '));
+      fe.innerHTML = '<div class="feature__img"><img src="' + esc(feat.cover) + '" alt="" decoding="async"></div>' +
+        '<div class="feature__text"><span class="year">' + esc(feat.year || '') + '</span>' +
+        '<p class="feature__title">' + esc(t(feat.title)) + '</p>' +
+        '<p class="card__meta">' + esc(t(feat.discipline)) + (feat.demo && feat.demo.ready ? '. ' + u('demoNote') : '') + '</p></div>';
+    } else { fe.hidden = true; }
+
+    var cad = S.links.filter(function (l) { return l.icon === 'grabcad'; })[0];
+    $('#cards').innerHTML = P.filter(function (p) { return p !== feat; }).map(function (p) {
       return '<a class="card" href="' + projectUrl(p) + '" data-tags="' + esc((p.tags || []).join(' ')) + '">' +
         '<div class="card__img' + (p.coverFit ? ' is-fit' : '') + '"><img src="' + esc(p.cover) + '" alt="" loading="lazy" decoding="async"></div>' +
-        '<div class="card__body"><span class="card__title">' + esc(t(p.title)) + '</span>' +
-        '<span class="card__meta">' + [p.year, t(p.discipline)].filter(Boolean).map(esc).join(' · ') + '</span>' +
-        '<span class="cta card__more">' + u('view') + '</span></div></a>';
-    }).join('');
+        '<span class="year">' + esc(p.year || '') + '</span>' +
+        '<span class="card__title">' + esc(t(p.title)) + '</span>' +
+        '<span class="card__meta">' + esc(t(p.discipline)) + '</span></a>';
+    }).join('') + (cad ? '<a class="card--cad" href="' + esc(cad.href) + '" target="_blank" rel="noopener"><small>' +
+      u('cadSmall') + '</small><strong>' + u('cadBig') + '</strong></a>' : '');
     applyFilter();
   }
 
   function renderContact(person) {
     var c = S.links.map(function (l) {
-      return '<a class="btn btn--light" href="' + esc(l.href) + '" target="_blank" rel="noopener">' + (BRANDS[l.icon] || '') + esc(l.label) + '</a>';
+      return '<a href="' + esc(l.href) + '" target="_blank" rel="noopener">' + (BRANDS[l.icon] || '') + esc(l.label) + '</a>';
     }).join('');
-    if (person.email) c += '<a class="btn btn--light" href="mailto:' + esc(person.email) + '">' + esc(person.email) + '</a>';
-    $('#contact-actions').innerHTML = c;
+    if (person.email) c += '<a href="mailto:' + esc(person.email) + '">' + esc(person.email) + '</a>';
+    $('#contact-links').innerHTML = c;
+    var ph = $('#contact-photo');
+    if (ph && person.photo) { ph.src = person.photo; ph.alt = person.name; }
   }
 
   function applyFilter() {
     $$('#filters .chip').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-filter') === activeFilter)); });
-    $$('#cards .card').forEach(function (c) {
+    $$('#feature, #cards .card').forEach(function (c) {
       c.hidden = activeFilter !== 'all' && (' ' + c.getAttribute('data-tags') + ' ').indexOf(' ' + activeFilter + ' ') < 0;
     });
   }
@@ -242,7 +265,7 @@
     if (i < 0) {
       $('#subnav').hidden = true;
       main.innerHTML = '<section class="p-hero"><div class="container"><h1 class="p-title">' + u('notFound') +
-        '</h1><p class="p-summary"><a class="cta" href="index.html#proyectos">' + u('back') + '</a></p></div></section>';
+        '</h1><p class="p-summary" style="margin-top:24px"><a class="link-accent" href="index.html#proyectos">' + u('back') + '</a></p></div></section>';
       document.title = u('notFound');
       return;
     }
@@ -259,9 +282,11 @@
     $('#subnav').innerHTML = '<div class="container"><span class="subnav__title">' + esc(t(p.title)) + '</span>' +
       sub.map(function (s) { return '<a href="#' + s[0] + '">' + esc(s[1]) + '</a>'; }).join('') + '</div>';
 
-    var meta = [];
-    if (p.year) meta.push(u('year') + ' <b>' + esc(p.year) + '</b>');
-    if (p.role) meta.push(u('role') + ' <b>' + esc(t(p.role)) + '</b>');
+    var meta = '';
+    if (p.year) meta += '<div><dt>' + u('year') + '</dt><dd>' + esc(p.year) + '</dd></div>';
+    if (p.role) meta += '<div><dt>' + u('role') + '</dt><dd>' + esc(t(p.role)) + '</dd></div>';
+    if (p.demo && p.demo.ready) meta += '<div class="p-actions"><a class="btn btn--accent" href="' + esc(p.demo.href) + '">' + esc(t(p.demo.label)) + '</a>' +
+      (p.demo.note ? '<p class="p-note">' + esc(t(p.demo.note)) + '</p>' : '') + '</div>';
 
     var specs = [
       [u('context'), esc(t(p.context))],
@@ -272,35 +297,32 @@
     ].filter(function (s) { return s[1]; });
 
     var links = (p.links || []).map(function (l) {
-      return '<a class="btn btn--ghost" href="' + esc(l.href) + '" target="_blank" rel="noopener">' + esc(t(l.label)) + '</a>';
+      return '<a class="btn" href="' + esc(l.href) + '" target="_blank" rel="noopener">' + esc(t(l.label)) + '</a>';
     }).join('');
 
-    var alt = false;
     function block(id, title, inner) {
-      alt = !alt;
-      return '<section class="p-block' + (alt ? ' p-block--alt' : '') + '" id="' + id + '"><div class="container"><h2>' + esc(title) + '</h2>' + inner + '</div></section>';
+      return '<section class="p-block" id="' + id + '"><div class="container"><div class="grid section__head"><h2 class="section__title">' + esc(title) +
+        '</h2><div class="p-block__body">' + inner + '</div></div></div></section>';
     }
 
     main.innerHTML =
       '<section class="p-hero"><div class="container">' +
-        '<p class="eyebrow">' + esc(t(p.context)) + '</p>' +
+        '<p class="p-kicker">' + esc(t(p.context)) + '</p>' +
         '<h1 class="p-title">' + esc(t(p.title)) + '</h1>' +
-        '<p class="p-summary">' + esc(t(p.summary)) + '</p>' +
-        (meta.length ? '<p class="p-meta">' + meta.map(function (m) { return '<span>' + m + '</span>'; }).join('') + '</p>' : '') +
-        (p.demo && p.demo.ready ? '<div class="actions"><a class="btn btn--primary" href="' + esc(p.demo.href) + '">' + esc(t(p.demo.label)) + '</a></div>' +
-          (p.demo.note ? '<p class="p-note">' + esc(t(p.demo.note)) + '</p>' : '') : '') +
-        '<figure class="p-lead"><div class="' + mediaClass(lead) + '">' + mediaEl(lead, t(lead.caption), true) + '</div></figure>' +
+        '<div class="grid p-intro"><p class="p-summary">' + esc(t(p.summary)) + '</p>' +
+        (meta ? '<dl class="p-meta">' + meta + '</dl>' : '') + '</div>' +
+        '<figure class="p-lead" style="margin-left:0;margin-right:0"><div class="' + mediaClass(lead) + '">' + mediaEl(lead, t(lead.caption), true) + '</div></figure>' +
       '</div></section>' +
       block('resumen', u('overview'), '<div class="prose">' + t(p.body).map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</div>' +
         (links ? '<div class="links">' + links + '</div>' : '')) +
-      (points ? block('puntos', pointsTitle, '<ul class="points">' + points.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>') : '') +
+      (points ? block('puntos', pointsTitle, '<ul class="points">' + points.map(function (r) { return '<li><span class="mark" aria-hidden="true"></span>' + esc(r) + '</li>'; }).join('') + '</ul>') : '') +
       block('ficha', u('specs'), '<dl class="specs">' + specs.map(function (s) { return '<div><dt>' + esc(s[0]) + '</dt><dd>' + s[1] + '</dd></div>'; }).join('') + '</dl>') +
-      (gal.length ? block('galeria', u('gallery'), '<div class="gallery">' +
+      (gal.length ? '<section class="p-block" id="galeria"><div class="container"><div class="grid section__head" style="margin-bottom:32px"><h2 class="section__title">' + u('gallery') + '</h2></div><div class="gallery">' +
         gal.map(function (m, k) {
           var wide = m.plan || (gal.length % 2 === 1 && k === gal.length - 1 && !m.tall);
           return '<figure class="' + (wide ? 'is-wide' : '') + (m.tall ? ' is-tall' : '') + '"><div class="' + mediaClass(m) + '">' +
             mediaEl(m, t(m.caption), false) + '</div><figcaption>' + esc(t(m.caption)) + '</figcaption></figure>';
-        }).join('') + '</div>') : '') +
+        }).join('') + '</div></div></section>' : '') +
       '<nav class="next"><div class="container"><small>' + u('next') + '</small><a href="' + projectUrl(next) + '">' + esc(t(next.title)) + '</a></div></nav>';
 
     document.title = t(p.title) + ' · Jorge Talavera';
@@ -313,6 +335,7 @@
   safe(applyStatic);
   safe(function () { render(true); });
   bindLang(render);
+  bindTheme();
   bindFilters();
   bindSwitch();
 })();

@@ -6,7 +6,7 @@ Portafolio de Jorge Talavera. Sitio estático publicado con GitHub Pages en http
 
 | Ruta | Qué es |
 |---|---|
-| `js/data.js` | **Todo el contenido**: textos en español e inglés, habilidades, categorías, proyectos y enlaces. Es el único archivo que hay que tocar para actualizar la página. |
+| `js/data.js` | **Todo el contenido**: textos en español e inglés, habilidades, categorías, proyectos, enlaces (LinkedIn, GrabCAD, YouTube) y tu foto. Es el único archivo que hay que tocar para actualizar la página. |
 | `img/<id-del-proyecto>/` | Fotos de cada proyecto. |
 | `media/` | Videos cortos (MP4). |
 | `demos/` | Demos en vivo, como el gemelo digital. |
@@ -27,13 +27,17 @@ Abre `js/data.js`, busca el texto y cámbialo. Cada texto tiene su versión `es`
    - `tags`: categorías para los filtros (`mant`, `aero`, `mec`, `sim`, `ges`, `soft`; se definen en `categories`).
    - `cover`: la imagen de la tarjeta. Si es un render con fondo blanco, añade `coverFit: true`.
    - `media`: las imágenes y videos de la página del proyecto, cada uno con su pie de foto. El primero sale grande arriba.
-3. El orden de la lista es el orden en la portada.
+3. El orden de la lista es el orden en la portada. El que tenga `featured: true` sale grande arriba de la cuadrícula.
 
 Tipos de imagen en `media`:
 - `plan: true`: dibujo con fondo transparente (los aviones).
 - `fit: true`: render con fondo blanco; se muestra completo, sin recortar.
 - Sin nada: foto normal.
 - `tall: true`: imagen o video vertical; ocupa una columna angosta.
+
+## Tema claro y oscuro
+
+El botón junto al idioma cambia entre claro y oscuro y recuerda la elección en ese navegador. La primera vez se usa el tema del sistema. Para ver uno directamente: `?tema=claro` o `?tema=oscuro` al final de la dirección. Los colores de cada tema están al inicio de `css/site.css` (el morado es `--accent`).
 
 ## Portada
 

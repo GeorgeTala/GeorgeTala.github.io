@@ -1,32 +1,40 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="claro">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Proyecto · Jorge Talavera</title>
+  <script>
+    (function () { var t; try { t = localStorage.getItem('tema'); } catch (e) {}
+      if (t !== 'claro' && t !== 'oscuro') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+      document.documentElement.setAttribute('data-theme', t); })();
+  </script>
   <meta name="description" content="Proyecto del portafolio de Jorge Talavera, ingeniero.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Proyecto de Jorge Talavera">
   <meta property="og:image" content="https://georgetala.github.io/img/og.jpg">
-  <meta name="theme-color" content="#efefef">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css?v=20261116-6">
+  <link rel="stylesheet" href="css/site.css?v=20261127-1">
 </head>
 <body data-page="project" class="has-subnav">
   <a class="skip" href="#project" data-ui="skip">Saltar al contenido</a>
 
   <header class="nav">
     <div class="container">
-      <a class="nav__name" href="index.html">Jorge Talavera</a>
+      <a class="nav__name" href="index.html"><span class="mark" aria-hidden="true"></span>Jorge Talavera</a>
       <ul class="nav__links">
         <li><a href="index.html#habilidades" data-ui="nSkills">Habilidades</a></li>
         <li><a href="index.html#proyectos" data-ui="nProjects">Proyectos</a></li>
         <li><a href="index.html#contacto" data-ui="nContact">Contacto</a></li>
       </ul>
-      <div class="lang" role="group" aria-label="Idioma">
-        <button type="button" data-lang="es" aria-pressed="true">ES</button>
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <div class="nav__tools">
+        <div class="lang" role="group" aria-label="Idioma">
+          <button type="button" data-lang="es" aria-pressed="true">ES</button>/<button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle"></button>
       </div>
     </div>
   </header>
@@ -37,11 +45,11 @@
   <footer class="footer">
     <div class="container">
       <span>© 2026 Jorge Talavera</span>
-      <nav id="footer-links" aria-label="Redes"></nav>
+      <a href="index.html#proyectos" data-ui="back">Todos los proyectos</a>
     </div>
   </footer>
 
-  <script src="js/data.js?v=20261116-6"></script>
-  <script src="js/site.js?v=20261116-6"></script>
+  <script src="js/data.js?v=20261127-1"></script>
+  <script src="js/site.js?v=20261127-1"></script>
 </body>
 </html>

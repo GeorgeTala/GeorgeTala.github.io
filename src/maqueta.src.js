@@ -151,7 +151,7 @@ function buildPlane() {
 
   g.position.y = 0.05;
   return {
-    group: g, size: 3.0, dist: [2.35, 4.4], offY: [0.06, 0.29],
+    group: g, size: 3.0, dist: [2.35, 4.4], offY: [0.06, 0.29], stage: [1.25, 1.95],
     tick(t) {
       prop.rotation.z = t * 38;
       g.position.y = 0.05 + Math.sin(t * 0.9) * 0.05;
@@ -272,7 +272,7 @@ function buildFactory() {
     return tmp.copy(path[path.length - 1]);
   }
   return {
-    group: g, size: 3.6, tilt: true, dist: [3.0, 5.4], offY: [0.0, 0.3],
+    group: g, size: 3.6, tilt: true, dist: [3.0, 5.4], offY: [0.0, 0.3], stage: [1.45, 2.15],
     tick(t) {
       crates.forEach((c, i) => { const p = along(t * 0.22 + i * total / crates.length); c.position.set(p.x, 0.125, p.z); });
       turn.rotation.y = Math.sin(t * 0.8) * 1.2;
@@ -320,11 +320,13 @@ export function mount(host, opts = {}) {
     W = host.clientWidth; H = host.clientHeight; mobile = W < 800;
     renderer.setSize(W, H, false);
     cam.aspect = W / H;
-    const dist = model.size * model.dist[mobile ? 1 : 0];
+    const stage = !!opts.stage;
+    const dist = model.size * (stage ? model.stage[W / H < 1.3 ? 1 : 0] : model.dist[mobile ? 1 : 0]);
     const elev = model.tilt ? 0.62 : 0.32;
     cam.position.set(0, Math.sin(elev) * dist, Math.cos(elev) * dist);
     cam.lookAt(0, model.tilt ? 0.15 : 0, 0);
-    if (mobile) cam.setViewOffset(W, H, 0, H * model.offY[1], W, H);
+    if (stage) cam.clearViewOffset();
+    else if (mobile) cam.setViewOffset(W, H, 0, H * model.offY[1], W, H);
     else cam.setViewOffset(W, H, -W * 0.22, H * model.offY[0], W, H);
     cam.updateProjectionMatrix();
   }

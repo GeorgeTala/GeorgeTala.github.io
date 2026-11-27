@@ -1,9 +1,15 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="claro">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jorge Talavera, ingeniero</title>
+  <script>
+    // Tema antes de pintar, para que no parpadee: el guardado, o el del sistema.
+    (function () { var t; try { t = localStorage.getItem('tema'); } catch (e) {}
+      if (t !== 'claro' && t !== 'oscuro') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+      document.documentElement.setAttribute('data-theme', t); })();
+  </script>
   <meta name="description" content="Portafolio de Jorge Talavera, ingeniero: mantenimiento industrial, diseño mecánico y aeronáutica. Gemelo digital de mantenimiento, SAE Aerodesign y más proyectos.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Jorge Talavera, ingeniero">
@@ -11,25 +17,28 @@
   <meta property="og:image" content="https://georgetala.github.io/img/og.jpg">
   <meta property="og:url" content="https://georgetala.github.io/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#efefef">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css?v=20261116-6">
+  <link rel="stylesheet" href="css/site.css?v=20261127-1">
 </head>
 <body data-page="home">
   <a class="skip" href="#proyectos" data-ui="skip">Saltar al contenido</a>
 
   <header class="nav">
     <div class="container">
-      <a class="nav__name" href="#inicio">Jorge Talavera</a>
+      <a class="nav__name" href="#inicio"><span class="mark" aria-hidden="true"></span>Jorge Talavera</a>
       <ul class="nav__links">
         <li><a href="#habilidades" data-ui="nSkills">Habilidades</a></li>
         <li><a href="#proyectos" data-ui="nProjects">Proyectos</a></li>
         <li><a href="#contacto" data-ui="nContact">Contacto</a></li>
       </ul>
-      <div class="lang" role="group" aria-label="Idioma">
-        <button type="button" data-lang="es" aria-pressed="true">ES</button>
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <div class="nav__tools">
+        <div class="lang" role="group" aria-label="Idioma">
+          <button type="button" data-lang="es" aria-pressed="true">ES</button>/<button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle"></button>
       </div>
     </div>
   </header>
@@ -37,44 +46,56 @@
   <main>
     <section class="hero" id="inicio">
       <div class="container">
-        <h1 class="hero__title">Jorge Talavera</h1>
-        <p class="hero__kicker" id="kicker"></p>
-        <div class="actions">
-          <a class="cta" href="#proyectos" data-ui="seeWork">Ver proyectos</a>
-          <a class="cta" href="#contacto" data-ui="getInTouch">Contacto</a>
+        <div class="grid hero__top">
+          <h1 class="hero__title">Jorge<br>Talavera</h1>
+          <div class="hero__side">
+            <p class="hero__kicker" id="kicker"></p>
+            <div class="hero__ctas">
+              <a class="link-accent" href="#proyectos" data-ui="seeWork">Ver proyectos</a>
+              <a class="link-ink" href="#contacto" data-ui="getInTouch">Contacto</a>
+            </div>
+          </div>
+        </div>
+        <div class="grid hero__bottom" id="hero-bottom">
+          <p class="hero__note" data-ui="modelNote"></p>
+          <div class="hero__stage" id="hero-stage">
+            <div class="hero__switch" id="model-switch" role="group" hidden></div>
+          </div>
         </div>
       </div>
-      <div class="hero__switch" id="model-switch" role="group" hidden></div>
     </section>
 
     <section class="section" id="habilidades" aria-labelledby="h-skills">
       <div class="container">
-        <div class="section__head">
-          <h2 class="eyebrow" id="h-skills" data-ui="skillsEyebrow">Habilidades</h2>
+        <div class="grid section__head">
+          <h2 class="section__title" id="h-skills" data-ui="skillsTitle">Habilidades</h2>
           <p class="section__lead" data-ui="skillsLead"></p>
         </div>
         <div class="skills" id="skills-list"></div>
       </div>
     </section>
 
-    <section class="section section--alt" id="proyectos" aria-labelledby="h-projects">
+    <section class="section" id="proyectos" aria-labelledby="h-projects">
       <div class="container">
-        <div class="section__head">
+        <div class="grid section__head">
           <h2 class="section__title" id="h-projects" data-ui="projectsTitle">Proyectos</h2>
-          <p class="section__sub" id="projects-sub"></p>
+          <div class="filters" id="filters" role="group"></div>
         </div>
-      </div>
-      <div class="filters" id="filters" role="group"></div>
-      <div class="container">
+        <a class="grid feature" id="feature"></a>
         <div class="cards" id="cards"></div>
       </div>
     </section>
 
-    <section class="section contact" id="contacto" aria-labelledby="h-contact">
+    <section class="contact" id="contacto" aria-labelledby="h-contact">
       <div class="container">
-        <h2 class="section__title" id="h-contact" data-ui="contactTitle">Hablemos.</h2>
-        <p data-ui="contactSub"></p>
-        <div class="actions" id="contact-actions"></div>
+        <div class="grid">
+          <div class="contact__text">
+            <h2 class="contact__title" id="h-contact" data-ui="contactTitle">Hablemos.</h2>
+            <p data-ui="contactSub"></p>
+            <div class="contact__links" id="contact-links"></div>
+          </div>
+          <img class="contact__photo" id="contact-photo" src="img/perfil/jorge-color.webp" alt="Jorge Talavera" loading="lazy">
+        </div>
       </div>
     </section>
   </main>
@@ -82,12 +103,12 @@
   <footer class="footer">
     <div class="container">
       <span>© 2026 Jorge Talavera</span>
-      <nav id="footer-links" aria-label="Redes"></nav>
+      <a href="#inicio" data-ui="toTop">Volver arriba</a>
     </div>
   </footer>
 
   <noscript><p class="container">Esta página necesita JavaScript. Encuéntrame en <a href="https://www.linkedin.com/in/jorge-talavera11/">LinkedIn</a>.</p></noscript>
-  <script src="js/data.js?v=20261116-6"></script>
-  <script src="js/site.js?v=20261116-6"></script>
+  <script src="js/data.js?v=20261127-1"></script>
+  <script src="js/site.js?v=20261127-1"></script>
 </body>
 </html>
