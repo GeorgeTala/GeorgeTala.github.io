@@ -195,6 +195,35 @@ button { font: inherit; color: inherit; }
 .card--cad:hover { background: var(--accent-block); color: var(--on-accent); }
 @media (prefers-reduced-motion: reduce) { .card__img img, .feature__img img { transition: none; } .card:hover .card__img img, .feature:hover .feature__img img { transform: none; } }
 
+/* ---------- hobbies ---------- */
+/* Cada grupo es una fila: título en la primera columna y tarjetas en las otras tres,
+   alineadas con las columnas de las tarjetas de proyectos. */
+.hobbies { display: grid; gap: 48px; }
+.hobby { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px var(--gap); border-top: 1px solid var(--rule); padding-top: 16px; }
+.hobby__head h3 { display: flex; gap: 8px; align-items: baseline; font-size: 18px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+.hobby__head h3 .mark { width: 8px; height: 8px; }
+.hobby__head p { font-size: 15px; color: var(--soft); margin-top: 8px; max-width: 30ch; }
+.hobby__items { grid-column: 2 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px var(--gap); }
+.tile {
+  aspect-ratio: 4 / 3; border-radius: var(--r); background: var(--invert-bg); color: var(--invert-ink);
+  padding: 22px; display: flex; flex-direction: column; transition: background-color .2s, color .2s;
+}
+.tile__icon svg { display: block; width: 34px; height: 34px; }
+.tile__text { margin-top: auto; }
+.tile small { display: block; font-size: 14px; opacity: .7; margin-bottom: 4px; }
+.tile strong { display: block; font-size: clamp(22px, 2.2vw, 28px); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; overflow-wrap: anywhere; }
+.tile:hover { background: var(--accent-block); color: var(--on-accent); }
+@media (max-width: 1000px) {
+  .hobby { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hobby__items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .hobby { grid-template-columns: minmax(0, 1fr); }
+  .hobby__items { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px var(--gap); }
+  .tile { padding: 16px; }
+  .tile__icon svg { width: 26px; height: 26px; }
+}
+
 /* ---------- contacto ---------- */
 .contact { background: var(--accent-block); color: var(--on-accent); padding: 88px 0; }
 .contact .grid { align-items: end; }

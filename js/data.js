@@ -33,7 +33,7 @@ window.SITE = {
   // version: súbela junto con los ?v= de los HTML cuando cambies css/ o js/.
   hero: {
     model: 'avion',
-    version: '20261127-1'
+    version: '20261224-1'
   },
 
   links: [
@@ -67,6 +67,20 @@ window.SITE = {
     { icon: 'code', tags: ['soft'],
       title: { es: 'Python y herramientas web', en: 'Python and web tools' },
       text: { es: 'Scripts en Python y paneles en HTML y JavaScript que convierten datos de planta en herramientas que se abren con doble clic.', en: 'Python scripts and HTML/JavaScript dashboards that turn plant data into tools anyone can open with a double click.' } }
+  ],
+
+  // Hobbies: cada grupo es una fila con su título y sus tarjetas.
+  //   text (opcional): una línea bajo el título del grupo.
+  //   items: tarjetas-enlace. icon: 'steam', 'youtube', 'linkedin', 'grabcad' o '' (sin logo);
+  //   kind: la línea pequeña; label: el texto grande; href: la dirección.
+  hobbies: [
+    {
+      id: 'videojuegos',
+      title: { es: 'Videojuegos', en: 'Video games' },
+      items: [
+        { icon: 'steam', kind: { es: 'Perfil de Steam', en: 'Steam profile' }, label: 'Artelon', href: 'https://steamcommunity.com/id/Artelon/' }
+      ]
+    }
   ],
 
   projects: [

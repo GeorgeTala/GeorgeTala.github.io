@@ -6,7 +6,7 @@ Portafolio de Jorge Talavera. Sitio estático publicado con GitHub Pages en http
 
 | Ruta | Qué es |
 |---|---|
-| `js/data.js` | **Todo el contenido**: textos en español e inglés, habilidades, categorías, proyectos, enlaces (LinkedIn, GrabCAD, YouTube) y tu foto. Es el único archivo que hay que tocar para actualizar la página. |
+| `js/data.js` | **Todo el contenido**: textos en español e inglés, habilidades, categorías, proyectos, hobbies, enlaces (LinkedIn, GrabCAD, YouTube) y tu foto. Es el único archivo que hay que tocar para actualizar la página. |
 | `img/<id-del-proyecto>/` | Fotos de cada proyecto. |
 | `media/` | Videos cortos (MP4). |
 | `demos/` | Demos en vivo, como el gemelo digital. |
@@ -35,6 +35,17 @@ Tipos de imagen en `media`:
 - Sin nada: foto normal.
 - `tall: true`: imagen o video vertical; ocupa una columna angosta.
 
+## Hobbies
+
+La sección Hobbies sale de `hobbies` en `data.js`. Cada grupo (por ejemplo, Videojuegos) es una fila con su título y sus tarjetas, y cada tarjeta es un enlace:
+
+- `icon`: el logo de la tarjeta: `'steam'`, `'youtube'`, `'linkedin'`, `'grabcad'` o `''` para ninguno.
+- `kind`: la línea pequeña, en `es` y `en` (por ejemplo, «Perfil de Steam»).
+- `label`: el texto grande (por ejemplo, tu usuario).
+- `href`: la dirección.
+
+Para añadir una tarjeta a un grupo, copia una de sus `items`. Para otro hobby, copia el grupo entero y cambia `id` y `title`; si quieres, añade `text` con una línea bajo el título. Si la lista queda vacía, la sección y su enlace del menú se ocultan solos.
+
 ## Tema claro y oscuro
 
 El botón junto al idioma cambia entre claro y oscuro y recuerda la elección en ese navegador. La primera vez se usa el tema del sistema. Para ver uno directamente: `?tema=claro` o `?tema=oscuro` al final de la dirección. Los colores de cada tema están al inicio de `css/site.css` (el morado es `--accent`).
@@ -56,7 +67,7 @@ Los navegadores guardan el CSS y el JS en caché. Para que nadie vea una mezcla 
 
 ## Redes
 
-Los botones de contacto salen de `links` en `data.js`. Los logos son de Font Awesome Free (licencia CC BY 4.0).
+Los botones de contacto salen de `links` en `data.js`. Los logos de LinkedIn, YouTube y Steam son de Font Awesome Free (licencia CC BY 4.0).
 
 ## Demo del gemelo digital
 

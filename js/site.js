@@ -8,7 +8,7 @@
   var UI = {
     es: {
       skip: 'Saltar al contenido',
-      nSkills: 'Habilidades', nProjects: 'Proyectos', nContact: 'Contacto',
+      nSkills: 'Habilidades', nProjects: 'Proyectos', nHobbies: 'Hobbies', nContact: 'Contacto',
       langLabel: 'Idioma',
       themeDark: 'Oscuro', themeLight: 'Claro',
       themeToDark: 'Cambiar a tema oscuro', themeToLight: 'Cambiar a tema claro',
@@ -22,6 +22,8 @@
       filterLabel: 'Filtrar proyectos por categoría',
       demoNote: 'Con demo en vivo.',
       cadSmall: 'Biblioteca CAD', cadBig: 'Modelos en GrabCAD',
+      hobbiesTitle: 'Hobbies',
+      hobbiesLead: 'Lo que hago fuera del trabajo.',
       contactTitle: 'Hablemos.',
       contactSub: 'La forma más rápida de contactarme es por LinkedIn. Mis modelos CAD están en GrabCAD.',
       email: 'Correo',
@@ -33,7 +35,7 @@
     },
     en: {
       skip: 'Skip to content',
-      nSkills: 'Skills', nProjects: 'Projects', nContact: 'Contact',
+      nSkills: 'Skills', nProjects: 'Projects', nHobbies: 'Hobbies', nContact: 'Contact',
       langLabel: 'Language',
       themeDark: 'Dark', themeLight: 'Light',
       themeToDark: 'Switch to dark theme', themeToLight: 'Switch to light theme',
@@ -47,6 +49,8 @@
       filterLabel: 'Filter projects by category',
       demoNote: 'With a live demo.',
       cadSmall: 'CAD library', cadBig: 'Models on GrabCAD',
+      hobbiesTitle: 'Hobbies',
+      hobbiesLead: 'What I do outside of work.',
       contactTitle: "Let's talk.",
       contactSub: 'The quickest way to reach me is on LinkedIn. My CAD models are on GrabCAD.',
       email: 'Email',
@@ -58,11 +62,12 @@
     }
   };
 
-  // Logos de LinkedIn y YouTube: Font Awesome Free (https://fontawesome.com), licencia CC BY 4.0.
+  // Logos de LinkedIn, YouTube y Steam: Font Awesome Free (https://fontawesome.com), licencia CC BY 4.0.
   // GrabCAD: icono de línea propio (un cubo).
   var BRANDS = {
     linkedin: '<svg viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"/></svg>',
     youtube: '<svg viewBox="0 0 576 512" aria-hidden="true"><path fill="currentColor" d="M549.7 124.1C543.5 100.4 524.9 81.8 501.4 75.5 458.9 64 288.1 64 288.1 64S117.3 64 74.7 75.5C51.2 81.8 32.7 100.4 26.4 124.1 15 167 15 256.4 15 256.4s0 89.4 11.4 132.3c6.3 23.6 24.8 41.5 48.3 47.8 42.6 11.5 213.4 11.5 213.4 11.5s170.8 0 213.4-11.5c23.5-6.3 42-24.2 48.3-47.8 11.4-42.9 11.4-132.3 11.4-132.3s0-89.4-11.4-132.3zM232.2 337.6l0-162.4 142.7 81.2-142.7 81.2z"/></svg>',
+    steam: '<svg viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M504 256c0 137-111.2 248-248.4 248-113.8 0-209.6-76.3-239-180.4l95.2 39.3c6.4 32.1 34.9 56.4 68.9 56.4 39.2 0 71.9-32.4 70.2-73.5l84.5-60.2c52.1 1.3 95.8-40.9 95.8-93.5 0-51.6-42-93.5-93.7-93.5s-93.7 42-93.7 93.5l0 1.2-59.2 85.7c-15.5-.9-30.7 3.4-43.5 12.1L8 236.1C18.2 108.4 125.1 8 255.6 8 392.8 8 504 119 504 256zM163.7 384.3l-30.5-12.6c5.6 11.6 15.3 20.8 27.2 25.8 26.9 11.2 57.8-1.6 69-28.4 5.4-13 5.5-27.3 .1-40.3S214 305.6 201 300.2c-12.9-5.4-26.7-5.2-38.9-.6l31.5 13c19.8 8.2 29.2 30.9 20.9 50.7-8.3 19.9-31 29.2-50.8 21zM337.5 129.8a62.3 62.3 0 1 1 0 124.6 62.3 62.3 0 1 1 0-124.6zm.1 109a46.8 46.8 0 1 0 0-93.6 46.8 46.8 0 1 0 0 93.6z"/></svg>',
     grabcad: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.8 3.8 7.4v9.2L12 21.2l8.2-4.6V7.4L12 2.8Z"/><path d="M3.8 7.4 12 12l8.2-4.6M12 12v9.2"/></svg>'
   };
   var ICON_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
@@ -187,6 +192,7 @@
     if (first) safe(initHero); else safe(renderSwitch);
     safe(renderSkills);
     safe(function () { renderProjects(P); });
+    safe(renderHobbies);
     safe(function () { renderContact(person); });
     document.title = person.name + (lang === 'es' ? ', ingeniero' : ', engineer');
   }
@@ -231,6 +237,27 @@
     }).join('') + (cad ? '<a class="card--cad" href="' + esc(cad.href) + '" target="_blank" rel="noopener"><small>' +
       u('cadSmall') + '</small><strong>' + u('cadBig') + '</strong></a>' : '');
     applyFilter();
+  }
+
+  function renderHobbies() {
+    var box = $('#hobbies-list'); if (!box) return;
+    var H = (S.hobbies || []).filter(function (h) { return h.items && h.items.length; });
+    if (!H.length) {
+      // sin hobbies: se oculta la sección y su enlace del menú
+      var sec = $('#hobbies'); if (sec) sec.hidden = true;
+      $$('.nav__links a[href$="#hobbies"]').forEach(function (a) { a.parentNode.hidden = true; });
+      return;
+    }
+    box.innerHTML = H.map(function (h) {
+      return '<article class="hobby"><div class="hobby__head"><h3><span class="mark" aria-hidden="true"></span>' + esc(t(h.title)) + '</h3>' +
+        (h.text ? '<p>' + esc(t(h.text)) + '</p>' : '') + '</div>' +
+        '<div class="hobby__items">' + h.items.map(function (it) {
+          return '<a class="tile" href="' + esc(it.href) + '" target="_blank" rel="noopener">' +
+            (BRANDS[it.icon] ? '<span class="tile__icon">' + BRANDS[it.icon] + '</span>' : '') +
+            '<span class="tile__text">' + (it.kind ? '<small>' + esc(t(it.kind)) + '</small>' : '') +
+            '<strong>' + esc(t(it.label)) + '</strong></span></a>';
+        }).join('') + '</div></article>';
+    }).join('');
   }
 
   function renderContact(person) {
