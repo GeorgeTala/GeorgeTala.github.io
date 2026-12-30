@@ -8,7 +8,7 @@
   var UI = {
     es: {
       skip: 'Saltar al contenido',
-      nSkills: 'Habilidades', nProjects: 'Proyectos', nHobbies: 'Hobbies', nContact: 'Contacto',
+      nSkills: 'Habilidades', nProjects: 'Proyectos', nHobbies: 'Hobbies', nTravel: 'Viajes', nContact: 'Contacto',
       langLabel: 'Idioma',
       themeDark: 'Oscuro', themeLight: 'Claro',
       themeToDark: 'Cambiar a tema oscuro', themeToLight: 'Cambiar a tema claro',
@@ -23,7 +23,15 @@
       demoNote: 'Con demo en vivo.',
       cadSmall: 'Biblioteca CAD', cadBig: 'Modelos en GrabCAD',
       hobbiesTitle: 'Hobbies',
-      hobbiesLead: 'Lo que hago fuera del trabajo.',
+      hobbiesLead: 'Fuera del trabajo.',
+      soon: 'Próximamente',
+      travelTitle: 'Viajes',
+      travelLead: 'Países visitados.',
+      country: 'país', countries: 'países',
+      viewLabel: 'Elegir vista', globe: 'Globo', map: 'Mapa',
+      travelNoteGlobe: 'Arrastra el globo para girarlo o elige un país de la lista.',
+      travelNoteMap: 'Elige un país de la lista para resaltarlo.',
+      mapAlt: 'Países visitados, resaltados en el mapa: ',
       contactTitle: 'Hablemos.',
       contactSub: 'La forma más rápida de contactarme es por LinkedIn. Mis modelos CAD están en GrabCAD.',
       email: 'Correo',
@@ -35,7 +43,7 @@
     },
     en: {
       skip: 'Skip to content',
-      nSkills: 'Skills', nProjects: 'Projects', nHobbies: 'Hobbies', nContact: 'Contact',
+      nSkills: 'Skills', nProjects: 'Projects', nHobbies: 'Hobbies', nTravel: 'Travel', nContact: 'Contact',
       langLabel: 'Language',
       themeDark: 'Dark', themeLight: 'Light',
       themeToDark: 'Switch to dark theme', themeToLight: 'Switch to light theme',
@@ -50,7 +58,15 @@
       demoNote: 'With a live demo.',
       cadSmall: 'CAD library', cadBig: 'Models on GrabCAD',
       hobbiesTitle: 'Hobbies',
-      hobbiesLead: 'What I do outside of work.',
+      hobbiesLead: 'Outside of work.',
+      soon: 'Coming soon',
+      travelTitle: 'Travel',
+      travelLead: 'Countries visited.',
+      country: 'country', countries: 'countries',
+      viewLabel: 'Choose view', globe: 'Globe', map: 'Map',
+      travelNoteGlobe: 'Drag the globe to turn it, or pick a country from the list.',
+      travelNoteMap: 'Pick a country from the list to highlight it.',
+      mapAlt: 'Countries visited, highlighted on the map: ',
       contactTitle: "Let's talk.",
       contactSub: 'The quickest way to reach me is on LinkedIn. My CAD models are on GrabCAD.',
       email: 'Email',
@@ -63,11 +79,13 @@
   };
 
   // Logos de LinkedIn, YouTube y Steam: Font Awesome Free (https://fontawesome.com), licencia CC BY 4.0.
-  // GrabCAD: icono de línea propio (un cubo).
+  // GrabCAD: icono de línea propio (un cubo). Espadas y pico: Lucide (https://lucide.dev), licencia ISC.
   var BRANDS = {
     linkedin: '<svg viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"/></svg>',
     youtube: '<svg viewBox="0 0 576 512" aria-hidden="true"><path fill="currentColor" d="M549.7 124.1C543.5 100.4 524.9 81.8 501.4 75.5 458.9 64 288.1 64 288.1 64S117.3 64 74.7 75.5C51.2 81.8 32.7 100.4 26.4 124.1 15 167 15 256.4 15 256.4s0 89.4 11.4 132.3c6.3 23.6 24.8 41.5 48.3 47.8 42.6 11.5 213.4 11.5 213.4 11.5s170.8 0 213.4-11.5c23.5-6.3 42-24.2 48.3-47.8 11.4-42.9 11.4-132.3 11.4-132.3s0-89.4-11.4-132.3zM232.2 337.6l0-162.4 142.7 81.2-142.7 81.2z"/></svg>',
     steam: '<svg viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M504 256c0 137-111.2 248-248.4 248-113.8 0-209.6-76.3-239-180.4l95.2 39.3c6.4 32.1 34.9 56.4 68.9 56.4 39.2 0 71.9-32.4 70.2-73.5l84.5-60.2c52.1 1.3 95.8-40.9 95.8-93.5 0-51.6-42-93.5-93.7-93.5s-93.7 42-93.7 93.5l0 1.2-59.2 85.7c-15.5-.9-30.7 3.4-43.5 12.1L8 236.1C18.2 108.4 125.1 8 255.6 8 392.8 8 504 119 504 256zM163.7 384.3l-30.5-12.6c5.6 11.6 15.3 20.8 27.2 25.8 26.9 11.2 57.8-1.6 69-28.4 5.4-13 5.5-27.3 .1-40.3S214 305.6 201 300.2c-12.9-5.4-26.7-5.2-38.9-.6l31.5 13c19.8 8.2 29.2 30.9 20.9 50.7-8.3 19.9-31 29.2-50.8 21zM337.5 129.8a62.3 62.3 0 1 1 0 124.6 62.3 62.3 0 1 1 0-124.6zm.1 109a46.8 46.8 0 1 0 0-93.6 46.8 46.8 0 1 0 0 93.6z"/></svg>',
+    swords: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m13 19 6-6"/><path d="M14.5 17.5 3.586 6.586A2 2 0 0 1 3 5.172V3h2.172a2 2 0 0 1 1.414.586L17.5 14.5"/><path d="m14.828 6.172 2.586-2.586A2 2 0 0 1 18.828 3H21v2.172a2 2 0 0 1-.586 1.414l-2.586 2.586"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/><path d="m5 14 4 4"/><path d="m5 21-2-2"/><path d="M7.5 16.5 4 20"/></svg>',
+    pickaxe: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999"/><path d="M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024"/><path d="M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069"/><path d="M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z"/></svg>',
     grabcad: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.8 3.8 7.4v9.2L12 21.2l8.2-4.6V7.4L12 2.8Z"/><path d="M3.8 7.4 12 12l8.2-4.6M12 12v9.2"/></svg>'
   };
   var ICON_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
@@ -193,6 +211,8 @@
     safe(renderSkills);
     safe(function () { renderProjects(P); });
     safe(renderHobbies);
+    safe(renderTravel);
+    if (first) safe(initTravel);
     safe(function () { renderContact(person); });
     document.title = person.name + (lang === 'es' ? ', ingeniero' : ', engineer');
   }
@@ -239,25 +259,130 @@
     applyFilter();
   }
 
+  function hideNav(hash) {
+    $$('.nav__links a[href$="' + hash + '"]').forEach(function (a) { a.parentNode.hidden = true; });
+  }
+  function fmt(v) { return typeof v === 'number' ? v.toLocaleString(lang === 'es' ? 'es-MX' : 'en-US') : String(v); }
+
+  function tileHtml(it) {
+    var inner = (BRANDS[it.icon] ? '<span class="tile__icon">' + BRANDS[it.icon] + '</span>' : '') +
+      '<span class="tile__text">' + (it.kind ? '<small>' + esc(t(it.kind)) + '</small>' : '') +
+      '<strong>' + esc(t(it.label) || u('soon')) + '</strong></span>';
+    // sin dirección = todavía no está listo
+    if (!it.href) return '<div class="tile tile--soon">' + inner + '</div>';
+    var ext = /^https?:/i.test(it.href);
+    return '<a class="tile" href="' + esc(it.href) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + inner + '</a>';
+  }
+
   function renderHobbies() {
     var box = $('#hobbies-list'); if (!box) return;
     var H = (S.hobbies || []).filter(function (h) { return h.items && h.items.length; });
     if (!H.length) {
       // sin hobbies: se oculta la sección y su enlace del menú
       var sec = $('#hobbies'); if (sec) sec.hidden = true;
-      $$('.nav__links a[href$="#hobbies"]').forEach(function (a) { a.parentNode.hidden = true; });
+      hideNav('#hobbies');
       return;
     }
     box.innerHTML = H.map(function (h) {
+      var facts = (h.facts || []).map(function (f) {
+        return '<div><dt>' + esc(t(f.label)) + '</dt><dd>' + esc(fmt(f.value)) + '</dd></div>';
+      }).join('');
       return '<article class="hobby"><div class="hobby__head"><h3><span class="mark" aria-hidden="true"></span>' + esc(t(h.title)) + '</h3>' +
-        (h.text ? '<p>' + esc(t(h.text)) + '</p>' : '') + '</div>' +
-        '<div class="hobby__items">' + h.items.map(function (it) {
-          return '<a class="tile" href="' + esc(it.href) + '" target="_blank" rel="noopener">' +
-            (BRANDS[it.icon] ? '<span class="tile__icon">' + BRANDS[it.icon] + '</span>' : '') +
-            '<span class="tile__text">' + (it.kind ? '<small>' + esc(t(it.kind)) + '</small>' : '') +
-            '<strong>' + esc(t(it.label)) + '</strong></span></a>';
-        }).join('') + '</div></article>';
+        (h.text ? '<p>' + esc(t(h.text)) + '</p>' : '') +
+        (facts ? '<dl class="facts">' + facts + '</dl>' : '') +
+        (h.factsNote ? '<p class="facts__note">' + esc(t(h.factsNote)) + '</p>' : '') + '</div>' +
+        '<div class="hobby__items">' + h.items.map(tileHtml).join('') + '</div></article>';
     }).join('');
+  }
+
+  /* ---------- viajes: contador, lista y globo ---------- */
+  var globe = null, globeMode = 'globo', tripOn = null, names = {};
+  function travelCodes() {
+    return ((S.travel && S.travel.countries) || []).map(function (c) { return String(c).toUpperCase(); });
+  }
+  function countryName(code) {
+    var k = lang + code;
+    if (!names[k]) {
+      try { names[k] = new Intl.DisplayNames([lang], { type: 'region' }).of(code) || code; } catch (e) { names[k] = code; }
+    }
+    return names[k];
+  }
+
+  function renderTravel() {
+    var sec = $('#viajes'); if (!sec) return;
+    var codes = travelCodes();
+    if (!codes.length) { sec.hidden = true; hideNav('#viajes'); return; }
+    $('#travel-stats').innerHTML = '<div class="stat"><strong>' + codes.length + '</strong><span>' +
+      u(codes.length === 1 ? 'country' : 'countries') + '</span></div>';
+    $('#travel-list').innerHTML = codes.map(function (c) {
+      return '<li><button type="button" class="trip' + (c === tripOn ? ' is-on' : '') + '" data-code="' + esc(c) + '">' +
+        '<span class="trip__name">' + esc(countryName(c)) + '</span></button></li>';
+    }).join('');
+    $('#travel-note').textContent = u(globeMode === 'mapa' ? 'travelNoteMap' : 'travelNoteGlobe');
+    if (globe) globe.canvas.setAttribute('aria-label', u('mapAlt') + codes.map(countryName).join(', ') + '.');
+    var sw = $('#travel-switch');
+    if (sw && globe) {
+      sw.hidden = false;
+      sw.setAttribute('aria-label', u('viewLabel'));
+      sw.innerHTML = [['globo', 'globe'], ['mapa', 'map']].map(function (v) {
+        return '<button type="button" data-view="' + v[0] + '" aria-pressed="' + (v[0] === globeMode) + '">' + u(v[1]) + '</button>';
+      }).join('');
+    }
+  }
+
+  function markTrip(code) {
+    tripOn = code;
+    $$('#travel-list .trip').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-code') === code); });
+  }
+
+  function initTravel() {
+    var stage = $('#travel-stage');
+    if (!stage || !travelCodes().length) return;
+    // ?viajes=mapa | globo  permite elegir la vista inicial
+    var q = params.get('viajes'); if (q === 'mapa' || q === 'globo') globeMode = q;
+    stage.classList.toggle('is-map', globeMode === 'mapa');
+    function go() {
+      if (globe || !window.Globo) return;
+      globe = window.Globo.mount(stage, { visited: travelCodes(), mode: globeMode, onHover: markTrip });
+      if (!globe) return;
+      globe.canvas.setAttribute('role', 'img');
+      renderTravel();
+    }
+    function load() {
+      if (window.Globo) { go(); return; }
+      var sc = document.createElement('script');
+      sc.src = 'js/globo.js?v=' + ((S.hero && S.hero.version) || '1'); sc.async = true; sc.onload = go;
+      document.head.appendChild(sc);
+    }
+    if (!window.IntersectionObserver) { load(); return; }
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(); }
+    }, { rootMargin: '600px 0px' });
+    io.observe($('#viajes'));
+  }
+
+  function bindTravel() {
+    var list = $('#travel-list'), sw = $('#travel-switch');
+    if (!list) return;
+    function on(e) {
+      var b = e.target.closest && e.target.closest('.trip');
+      if (!b || !globe) return;
+      var code = b.getAttribute('data-code');
+      if (code !== tripOn) { markTrip(code); globe.focus(code); }
+    }
+    function off() { markTrip(null); if (globe) globe.blur(); }
+    list.addEventListener('mouseover', on);
+    list.addEventListener('focusin', on);
+    list.addEventListener('click', on);
+    list.addEventListener('mouseleave', function () { if (!list.contains(document.activeElement)) off(); });
+    list.addEventListener('focusout', function (e) { if (!list.contains(e.relatedTarget)) off(); });
+    if (sw) sw.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b || !globe) return;
+      globeMode = b.getAttribute('data-view');
+      $('#travel-stage').classList.toggle('is-map', globeMode === 'mapa');
+      globe.setMode(globeMode);
+      renderTravel();
+    });
   }
 
   function renderContact(person) {
@@ -365,4 +490,5 @@
   bindTheme();
   bindFilters();
   bindSwitch();
+  bindTravel();
 })();

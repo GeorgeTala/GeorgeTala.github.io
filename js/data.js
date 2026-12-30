@@ -33,7 +33,7 @@ window.SITE = {
   // version: súbela junto con los ?v= de los HTML cuando cambies css/ o js/.
   hero: {
     model: 'avion',
-    version: '20261224-1'
+    version: '20261229-4'
   },
 
   links: [
@@ -71,8 +71,11 @@ window.SITE = {
 
   // Hobbies: cada grupo es una fila con su título y sus tarjetas.
   //   text (opcional): una línea bajo el título del grupo.
-  //   items: tarjetas-enlace. icon: 'steam', 'youtube', 'linkedin', 'grabcad' o '' (sin logo);
-  //   kind: la línea pequeña; label: el texto grande; href: la dirección.
+  //   facts (opcional): datos bajo el título. Los números sin comillas se escriben solos con
+  //     separador de miles (1384 -> 1,384); los años y el texto van entre comillas.
+  //   items: tarjetas. icon: 'steam', 'swords', 'pickaxe', 'youtube', 'linkedin', 'grabcad' o '' (sin logo);
+  //     kind: la línea pequeña; label: el texto grande; href: la dirección.
+  //     Una tarjeta sin href sale como «Próximamente».
   hobbies: [
     {
       id: 'videojuegos',
@@ -80,8 +83,31 @@ window.SITE = {
       items: [
         { icon: 'steam', kind: { es: 'Perfil de Steam', en: 'Steam profile' }, label: 'Artelon', href: 'https://steamcommunity.com/id/Artelon/' }
       ]
+    },
+    {
+      id: 'minecraft',
+      title: { es: 'Minecraft', en: 'Minecraft' },
+      facts: [
+        { label: { es: 'Jugando desde', en: 'Playing since' }, value: '2013' },
+        { label: { es: 'Partidas PvP', en: 'PvP matches' }, value: 250 },
+        { label: { es: 'Kills', en: 'Kills' }, value: 1384 },
+        { label: { es: 'K/D', en: 'K/D' }, value: 1.12 }
+      ],
+      factsNote: { es: 'PvP en Overcast, a diciembre de 2026.', en: 'PvP on Overcast, as of December 2026.' },
+      items: [
+        { icon: 'swords', kind: { es: 'PvP en Overcast', en: 'PvP on Overcast' }, label: 'Artelon', href: 'https://oc.tc/artelon' },
+        // Cuando el mundo tenga su página, añade href (por ejemplo 'minecraft.html') y un label.
+        { icon: 'pickaxe', kind: { es: 'Mundo survival', en: 'Survival world' } }
+      ]
     }
   ],
+
+  // Viajes: países visitados, con su código ISO de dos letras. Algunos: MX México, US Estados Unidos,
+  // DE Alemania, PT Portugal, GB Reino Unido, BE Bélgica, AT Austria, GR Grecia, JP Japón, AR Argentina.
+  // El nombre, el contador y el globo salen solos. El orden de la lista es el orden en la página.
+  travel: {
+    countries: ['CA', 'FR', 'CH', 'ES', 'IT', 'NL']
+  },
 
   projects: [
     {

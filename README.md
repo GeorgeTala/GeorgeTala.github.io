@@ -6,12 +6,13 @@ Portafolio de Jorge Talavera. Sitio estático publicado con GitHub Pages en http
 
 | Ruta | Qué es |
 |---|---|
-| `js/data.js` | **Todo el contenido**: textos en español e inglés, habilidades, categorías, proyectos, hobbies, enlaces (LinkedIn, GrabCAD, YouTube) y tu foto. Es el único archivo que hay que tocar para actualizar la página. |
+| `js/data.js` | **Todo el contenido**: textos en español e inglés, habilidades, categorías, proyectos, hobbies, países visitados, enlaces (LinkedIn, GrabCAD, YouTube) y tu foto. Es el único archivo que hay que tocar para actualizar la página. |
 | `img/<id-del-proyecto>/` | Fotos de cada proyecto. |
 | `media/` | Videos cortos (MP4). |
 | `demos/` | Demos en vivo, como el gemelo digital. |
 | `index.html`, `proyecto.html` | Portada y plantilla de la página de proyecto. No hace falta editarlos. |
 | `css/site.css`, `js/site.js` | Diseño y lógica. |
+| `js/maqueta.js`, `js/globo.js` | Maquetas 3D de la portada y globo de Viajes, ya compilados. Sus fuentes están en `src/`. |
 | `portfolio-*.html` | Redirecciones desde las direcciones del sitio anterior, para que los enlaces viejos sigan funcionando. |
 
 ## Cambiar un texto
@@ -37,14 +38,33 @@ Tipos de imagen en `media`:
 
 ## Hobbies
 
-La sección Hobbies sale de `hobbies` en `data.js`. Cada grupo (por ejemplo, Videojuegos) es una fila con su título y sus tarjetas, y cada tarjeta es un enlace:
+La sección Hobbies sale de `hobbies` en `data.js`. Cada grupo (Videojuegos, Minecraft) es una fila con su título, sus datos y sus tarjetas.
 
-- `icon`: el logo de la tarjeta: `'steam'`, `'youtube'`, `'linkedin'`, `'grabcad'` o `''` para ninguno.
+Cada tarjeta es un enlace:
+
+- `icon`: el logo de la tarjeta: `'steam'`, `'swords'` (espadas), `'pickaxe'` (pico), `'youtube'`, `'linkedin'`, `'grabcad'` o `''` para ninguno.
 - `kind`: la línea pequeña, en `es` y `en` (por ejemplo, «Perfil de Steam»).
 - `label`: el texto grande (por ejemplo, tu usuario).
-- `href`: la dirección.
+- `href`: la dirección. Una tarjeta **sin** `href` sale con borde y el texto «Próximamente», como la del mundo survival. Cuando su página exista, añade `href` (por ejemplo `'minecraft.html'`) y un `label`.
 
-Para añadir una tarjeta a un grupo, copia una de sus `items`. Para otro hobby, copia el grupo entero y cambia `id` y `title`; si quieres, añade `text` con una línea bajo el título. Si la lista queda vacía, la sección y su enlace del menú se ocultan solos.
+Los datos (`facts`) son pares de etiqueta y valor bajo el título del grupo. Los números sin comillas se escriben solos con separador de miles (`1384` sale como 1,384); los años y el texto van entre comillas (`'2013'`). `factsNote` es la nota pequeña de debajo; las estadísticas de Overcast no se actualizan solas, así que cámbialas a mano cuando quieras y actualiza la fecha de la nota.
+
+Para otro hobby, copia un grupo entero y cambia `id` y `title`; si quieres, añade `text` con una línea bajo el título. Si la lista queda vacía, la sección y su enlace del menú se ocultan solos.
+
+## Viajes
+
+Los países visitados están en `travel.countries` de `data.js`, con su código ISO de dos letras: `'MX'` México, `'US'` Estados Unidos, `'DE'` Alemania, `'PT'` Portugal, `'GB'` Reino Unido, `'JP'` Japón… (la lista completa está en https://es.wikipedia.org/wiki/ISO_3166-1). Al añadir uno, el contador, su nombre en los dos idiomas y el globo se actualizan solos. El orden de la lista es el orden en la página.
+
+La sección tiene dos vistas, globo y mapa. Para abrirla directamente en una: `?viajes=mapa` o `?viajes=globo`. El globo gira solo, se arrastra y, al pasar por un país de la lista, gira hasta él (con «reducir movimiento» activado en el sistema, se queda quieto). Los colores del mapa son las variables `--map-*` al inicio de `css/site.css`.
+
+El globo es `js/globo.js`, hecho con d3-geo a partir de `src/globo.src.js` y del mapa del mundo `src/mundo.json` (Natural Earth 1:110m, dominio público). Si editas la fuente, vuelve a generarlo con:
+
+```
+npm install d3-geo topojson-client esbuild
+npx esbuild src/globo.src.js --bundle --minify --format=iife --global-name=Globo --outfile=js/globo.js
+```
+
+`src/mundo.json` solo hay que regenerarlo si cambias el mapa base: las instrucciones están al inicio de `src/mundo.build.mjs`.
 
 ## Tema claro y oscuro
 
@@ -67,7 +87,7 @@ Los navegadores guardan el CSS y el JS en caché. Para que nadie vea una mezcla 
 
 ## Redes
 
-Los botones de contacto salen de `links` en `data.js`. Los logos de LinkedIn, YouTube y Steam son de Font Awesome Free (licencia CC BY 4.0).
+Los botones de contacto salen de `links` en `data.js`. Los logos de LinkedIn, YouTube y Steam son de Font Awesome Free (licencia CC BY 4.0); las espadas y el pico, de Lucide (licencia ISC).
 
 ## Demo del gemelo digital
 

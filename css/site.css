@@ -20,6 +20,12 @@
   --tile: #f2f2f2;          /* fondo de renders */
   --invert-bg: #000000;
   --invert-ink: #ffffff;
+  --map-ocean: #f2f2f2;     /* globo de Viajes */
+  --map-land: #cfcfcf;
+  --map-grid: #e2e2e2;
+  --map-border: #f2f2f2;
+  --map-outline: #000000;
+  --map-shade: rgba(0, 0, 0, 0.09);
   color-scheme: light;
 }
 [data-theme="oscuro"] {
@@ -35,6 +41,12 @@
   --tile: #ececec;
   --invert-bg: #ffffff;
   --invert-ink: #000000;
+  --map-ocean: #161616;
+  --map-land: #3d3d3d;
+  --map-grid: #262626;
+  --map-border: #161616;
+  --map-outline: #ffffff;
+  --map-shade: rgba(0, 0, 0, 0.5);
   color-scheme: dark;
 }
 
@@ -78,7 +90,7 @@ button { font: inherit; color: inherit; }
 /* ---------- navegación ---------- */
 .nav { position: sticky; top: 0; z-index: 40; height: var(--nav-h); background: var(--bg); transition: background-color .25s; }
 .nav .container { height: 100%; display: flex; align-items: center; gap: 32px; }
-.nav__name { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+.nav__name { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; flex: none; }
 .nav__links { display: flex; gap: 28px; list-style: none; margin: 0 0 0 auto; padding: 0; font-size: 14px; font-weight: 600; }
 .nav__links a:hover { color: var(--accent); }
 .nav__tools { display: flex; align-items: center; gap: 18px; font-size: 13px; font-weight: 600; }
@@ -90,6 +102,10 @@ button { font: inherit; color: inherit; }
 }
 .theme-toggle svg { width: 18px; height: 18px; }
 .theme-toggle:hover { color: var(--accent); }
+@media (max-width: 1000px) {
+  .nav__links { gap: 20px; }
+  .theme-toggle span { display: none; }
+}
 @media (max-width: 760px) {
   .nav .container { gap: 16px; }
   .nav__links { display: none; }
@@ -126,9 +142,11 @@ button { font: inherit; color: inherit; }
 .hero__model { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .hero__switch { position: absolute; right: 0; bottom: 0; z-index: 2; display: flex; gap: 20px; font-size: 13px; font-weight: 700; }
 .hero__switch[hidden] { display: none; }
-.hero__switch button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 4px 0; cursor: pointer; color: var(--muted); }
-.hero__switch button:hover { color: var(--ink); }
-.hero__switch button[aria-pressed="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+.switch { display: flex; gap: 20px; font-size: 13px; font-weight: 700; }
+.switch[hidden] { display: none; }
+.hero__switch button, .switch button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 4px 0; cursor: pointer; color: var(--muted); }
+.hero__switch button:hover, .switch button:hover { color: var(--ink); }
+.hero__switch button[aria-pressed="true"], .switch button[aria-pressed="true"] { color: var(--accent); border-bottom-color: var(--accent); }
 @media (max-width: 900px) {
   .hero { padding-top: 32px; }
   .hero__top { padding-top: 40px; }
@@ -213,6 +231,14 @@ button { font: inherit; color: inherit; }
 .tile small { display: block; font-size: 14px; opacity: .7; margin-bottom: 4px; }
 .tile strong { display: block; font-size: clamp(22px, 2.2vw, 28px); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; overflow-wrap: anywhere; }
 .tile:hover { background: var(--accent-block); color: var(--on-accent); }
+.tile--soon { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.tile--soon small { opacity: 1; color: var(--muted); }
+.tile--soon:hover { background: transparent; color: var(--ink); }
+.facts { margin: 16px 0 0; max-width: 320px; }
+.facts > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 7px 0; border-top: 1px solid var(--hair); font-size: 14px; }
+.facts dt { color: var(--muted); font-weight: 600; }
+.facts dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.hobby__head .facts__note { font-size: 12px; color: var(--muted); margin-top: 8px; max-width: 30ch; }
 @media (max-width: 1000px) {
   .hobby { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .hobby__items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -222,6 +248,38 @@ button { font: inherit; color: inherit; }
   .hobby__items { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px var(--gap); }
   .tile { padding: 16px; }
   .tile__icon svg { width: 26px; height: 26px; }
+  .tile strong { font-size: min(22px, 4.9vw); }
+}
+
+/* ---------- viajes ---------- */
+.travel { align-items: start; }
+.travel__map { grid-column: span 7; }
+.travel__stage { position: relative; aspect-ratio: 6 / 5; }
+.travel__stage.is-map { aspect-ratio: 2.15 / 1; }
+.globo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
+.globo.is-dragging { cursor: grabbing; }
+.globo.is-over-country { cursor: pointer; }
+.globo.is-map { cursor: default; touch-action: auto; }
+.travel__bar { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 14px; }
+.travel__note { font-size: 13px; color: var(--muted); max-width: 40ch; }
+.travel__aside { grid-column: 9 / span 4; }
+.travel__stats { display: flex; gap: 40px; margin-bottom: 32px; }
+.stat strong { display: block; font-size: clamp(72px, 8vw, 112px); font-weight: 800; line-height: 0.8; letter-spacing: -0.06em; color: var(--accent); font-variant-numeric: tabular-nums; }
+.stat span { display: block; margin-top: 12px; font-size: 15px; font-weight: 600; }
+.trips { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--hair); }
+.trip {
+  width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  background: none; border: 0; border-top: 1px solid var(--hair); padding: 12px 0; cursor: pointer; text-align: left;
+}
+.trip__name { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+.trip:hover .trip__name, .trip.is-on .trip__name { color: var(--accent); }
+@media (max-width: 900px) {
+  .travel__map, .travel__aside { grid-column: 1 / -1; }
+  .travel__aside { margin-top: 36px; }
+}
+@media (max-width: 760px) {
+  .travel__stage { aspect-ratio: 1 / 1; }
+  .travel__stage.is-map { aspect-ratio: 2 / 1; }
 }
 
 /* ---------- contacto ---------- */
