@@ -38,16 +38,28 @@ Tipos de imagen en `media`:
 
 ## Hobbies
 
-La sección Hobbies sale de `hobbies` en `data.js`. Cada grupo (Videojuegos, Minecraft) es una fila con su título, sus datos y sus tarjetas.
+La sección Hobbies sale de `hobbies` en `data.js`. Cada grupo (Videojuegos, Minecraft, Cine) es una fila con su título, sus datos y sus tarjetas.
 
 Cada tarjeta es un enlace:
 
-- `icon`: el logo de la tarjeta: `'steam'`, `'swords'` (espadas), `'pickaxe'` (pico), `'youtube'`, `'linkedin'`, `'grabcad'` o `''` para ninguno.
+- `icon`: el logo de la tarjeta: `'steam'`, `'letterboxd'`, `'swords'` (espadas), `'pickaxe'` (pico), `'youtube'`, `'linkedin'`, `'grabcad'` o `''` para ninguno.
 - `kind`: la línea pequeña, en `es` y `en` (por ejemplo, «Perfil de Steam»).
 - `label`: el texto grande (por ejemplo, tu usuario).
 - `href`: la dirección. Una tarjeta **sin** `href` sale con borde y el texto «Próximamente», como la del mundo survival. Cuando su página exista, añade `href` (por ejemplo `'minecraft.html'`) y un `label`.
 
 Los datos (`facts`) son pares de etiqueta y valor bajo el título del grupo. Los números sin comillas se escriben solos con separador de miles (`1384` sale como 1,384); los años y el texto van entre comillas (`'2013'`). `factsNote` es la nota pequeña de debajo; las estadísticas de Overcast no se actualizan solas, así que cámbialas a mano cuando quieras y actualiza la fecha de la nota.
+
+El grupo Videojuegos tiene dos piezas más:
+
+- `hours`: horas jugadas por juego (`title` y `value`); salen como barras, de más a menos.
+- `screen`: la pantalla de tubo junto a la tarjeta de Steam, con la actividad reciente: `recent` son las horas de las últimas 2 semanas y cada juego lleva `achievements` (`[conseguidos, total]`, sale como una barra de segmentos), `last` (la última vez que se jugó, como `'2026-12-24'`) y `href` (su página en Steam).
+
+El grupo Cine tiene dos piezas más:
+
+- `ratings`: cuántas películas calificaste con 1, 2, 3, 4 y 5 estrellas en Letterboxd (`[0, 0, 10, 24, 46]`); salen como barras con su número.
+- `reel`: la tira de película de 35 mm junto a la tarjeta, con hasta 4 películas (`title`, `year` y `href`, la página de la película en Letterboxd). Cada fotograma abre su película. En el tema oscuro la tira se ve como un negativo.
+
+Igual que las de Overcast, las cifras de Steam y Letterboxd no se actualizan solas: cámbialas cuando quieras y actualiza la fecha de la nota.
 
 Para otro hobby, copia un grupo entero y cambia `id` y `title`; si quieres, añade `text` con una línea bajo el título. Si la lista queda vacía, la sección y su enlace del menú se ocultan solos.
 
@@ -87,7 +99,7 @@ Los navegadores guardan el CSS y el JS en caché. Para que nadie vea una mezcla 
 
 ## Redes
 
-Los botones de contacto salen de `links` en `data.js`. Los logos de LinkedIn, YouTube y Steam son de Font Awesome Free (licencia CC BY 4.0); las espadas y el pico, de Lucide (licencia ISC).
+Los botones de contacto salen de `links` en `data.js`. Los logos de LinkedIn, YouTube, Steam y Letterboxd son de Font Awesome Free (licencia CC BY 4.0); las espadas y el pico, de Lucide (licencia ISC).
 
 ## Demo del gemelo digital
 

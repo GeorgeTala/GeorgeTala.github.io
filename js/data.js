@@ -33,7 +33,7 @@ window.SITE = {
   // version: súbela junto con los ?v= de los HTML cuando cambies css/ o js/.
   hero: {
     model: 'avion',
-    version: '20261229-4'
+    version: '20261229-6'
   },
 
   links: [
@@ -73,16 +73,43 @@ window.SITE = {
   //   text (opcional): una línea bajo el título del grupo.
   //   facts (opcional): datos bajo el título. Los números sin comillas se escriben solos con
   //     separador de miles (1384 -> 1,384); los años y el texto van entre comillas.
-  //   items: tarjetas. icon: 'steam', 'swords', 'pickaxe', 'youtube', 'linkedin', 'grabcad' o '' (sin logo);
+  //   ratings (opcional): calificaciones por estrellas, [1★, 2★, 3★, 4★, 5★]; salen como barras.
+  //   reel (opcional): tira de película con hasta 4 películas (title, year, href).
+  //   hours (opcional): horas jugadas por juego; salen como barras.
+  //   screen (opcional): pantalla con la actividad reciente de Steam.
+  //   items: tarjetas. icon: 'steam', 'letterboxd', 'swords', 'pickaxe', 'youtube', 'linkedin', 'grabcad' o '' (sin logo);
   //     kind: la línea pequeña; label: el texto grande; href: la dirección.
   //     Una tarjeta sin href sale como «Próximamente».
   hobbies: [
     {
       id: 'videojuegos',
       title: { es: 'Videojuegos', en: 'Video games' },
+      facts: [
+        { label: { es: 'Nivel en Steam', en: 'Steam level' }, value: 8 },
+        { label: { es: 'Juegos', en: 'Games' }, value: 16 },
+        { label: { es: 'Años en Steam', en: 'Years on Steam' }, value: 10 }
+      ],
+      // horas jugadas por juego; salen como barras, de más a menos
+      hours: [
+        { title: 'Apex Legends', value: 389 },
+        { title: 'World of Tanks Blitz', value: 76 },
+        { title: 'Marathon', value: 0.7 }
+      ],
+      factsNote: { es: 'Steam, a diciembre de 2026.', en: 'Steam, as of December 2026.' },
       items: [
         { icon: 'steam', kind: { es: 'Perfil de Steam', en: 'Steam profile' }, label: 'Artelon', href: 'https://steamcommunity.com/id/Artelon/' }
-      ]
+      ],
+      // pantalla junto a la tarjeta: actividad reciente.
+      // recent: horas de las últimas 2 semanas; achievements: [conseguidos, total]; last: última vez (año-mes-día)
+      screen: {
+        title: { es: 'Actividad reciente', en: 'Recent activity' },
+        recent: 18.2,
+        games: [
+          { title: 'Apex Legends', achievements: [7, 12], last: '2026-12-24', href: 'https://steamcommunity.com/app/1172470' },
+          { title: 'Marathon', achievements: [1, 14], last: '2026-12-18', href: 'https://steamcommunity.com/app/3065800' },
+          { title: 'World of Tanks Blitz', last: '2026-12-18', href: 'https://steamcommunity.com/app/444200' }
+        ]
+      }
     },
     {
       id: 'minecraft',
@@ -99,6 +126,30 @@ window.SITE = {
         // Cuando el mundo tenga su página, añade href (por ejemplo 'minecraft.html') y un label.
         { icon: 'pickaxe', kind: { es: 'Mundo survival', en: 'Survival world' } }
       ]
+    },
+    {
+      id: 'cine',
+      title: { es: 'Cine', en: 'Film' },
+      facts: [
+        { label: { es: 'Películas vistas', en: 'Films watched' }, value: 106 },
+        { label: { es: 'Calificadas', en: 'Rated' }, value: 80 }
+      ],
+      // calificaciones de Letterboxd por estrellas: [1★, 2★, 3★, 4★, 5★]
+      ratings: [0, 0, 10, 24, 46],
+      factsNote: { es: 'Letterboxd, a diciembre de 2026.', en: 'Letterboxd, as of December 2026.' },
+      items: [
+        { icon: 'letterboxd', kind: { es: 'Perfil de Letterboxd', en: 'Letterboxd profile' }, label: 'George_Tala', href: 'https://letterboxd.com/george_tala/' }
+      ],
+      // tira de película junto a la tarjeta: hasta 4 películas
+      reel: {
+        title: { es: 'Favoritas recientes', en: 'Recent favorites' },
+        films: [
+          { title: 'Dune: Part Three', year: 2026, href: 'https://letterboxd.com/film/dune-part-three/' },
+          { title: 'The Gorge', year: 2025, href: 'https://letterboxd.com/film/the-gorge-2025/' },
+          { title: 'Terminator 2: Judgment Day', year: 1991, href: 'https://letterboxd.com/film/terminator-2-judgment-day/' },
+          { title: 'The Dark Knight Rises', year: 2012, href: 'https://letterboxd.com/film/the-dark-knight-rises/' }
+        ]
+      }
     }
   ],
 

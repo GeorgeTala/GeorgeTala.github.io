@@ -25,6 +25,9 @@
       hobbiesTitle: 'Hobbies',
       hobbiesLead: 'Fuera del trabajo.',
       soon: 'Próximamente',
+      ratingsLabel: 'Calificaciones', stars: 'estrellas', star: 'estrella', ratingTip: '{n} de {s} ({p})',
+      hoursLabel: 'Horas jugadas', hoursTip: '{v} en {g}', achievements: 'logros', achTip: '{a} de {b} logros',
+      screenHours: '{h} h en las últimas 2 semanas',
       travelTitle: 'Viajes',
       travelLead: 'Países visitados.',
       country: 'país', countries: 'países',
@@ -60,6 +63,9 @@
       hobbiesTitle: 'Hobbies',
       hobbiesLead: 'Outside of work.',
       soon: 'Coming soon',
+      ratingsLabel: 'Ratings', stars: 'stars', star: 'star', ratingTip: '{n} with {s} ({p})',
+      hoursLabel: 'Hours played', hoursTip: '{v} in {g}', achievements: 'achievements', achTip: '{a} of {b} achievements',
+      screenHours: '{h} h in the last 2 weeks',
       travelTitle: 'Travel',
       travelLead: 'Countries visited.',
       country: 'country', countries: 'countries',
@@ -78,12 +84,13 @@
     }
   };
 
-  // Logos de LinkedIn, YouTube y Steam: Font Awesome Free (https://fontawesome.com), licencia CC BY 4.0.
+  // Logos de LinkedIn, YouTube, Steam y Letterboxd: Font Awesome Free (https://fontawesome.com), licencia CC BY 4.0.
   // GrabCAD: icono de línea propio (un cubo). Espadas y pico: Lucide (https://lucide.dev), licencia ISC.
   var BRANDS = {
     linkedin: '<svg viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"/></svg>',
     youtube: '<svg viewBox="0 0 576 512" aria-hidden="true"><path fill="currentColor" d="M549.7 124.1C543.5 100.4 524.9 81.8 501.4 75.5 458.9 64 288.1 64 288.1 64S117.3 64 74.7 75.5C51.2 81.8 32.7 100.4 26.4 124.1 15 167 15 256.4 15 256.4s0 89.4 11.4 132.3c6.3 23.6 24.8 41.5 48.3 47.8 42.6 11.5 213.4 11.5 213.4 11.5s170.8 0 213.4-11.5c23.5-6.3 42-24.2 48.3-47.8 11.4-42.9 11.4-132.3 11.4-132.3s0-89.4-11.4-132.3zM232.2 337.6l0-162.4 142.7 81.2-142.7 81.2z"/></svg>',
     steam: '<svg viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M504 256c0 137-111.2 248-248.4 248-113.8 0-209.6-76.3-239-180.4l95.2 39.3c6.4 32.1 34.9 56.4 68.9 56.4 39.2 0 71.9-32.4 70.2-73.5l84.5-60.2c52.1 1.3 95.8-40.9 95.8-93.5 0-51.6-42-93.5-93.7-93.5s-93.7 42-93.7 93.5l0 1.2-59.2 85.7c-15.5-.9-30.7 3.4-43.5 12.1L8 236.1C18.2 108.4 125.1 8 255.6 8 392.8 8 504 119 504 256zM163.7 384.3l-30.5-12.6c5.6 11.6 15.3 20.8 27.2 25.8 26.9 11.2 57.8-1.6 69-28.4 5.4-13 5.5-27.3 .1-40.3S214 305.6 201 300.2c-12.9-5.4-26.7-5.2-38.9-.6l31.5 13c19.8 8.2 29.2 30.9 20.9 50.7-8.3 19.9-31 29.2-50.8 21zM337.5 129.8a62.3 62.3 0 1 1 0 124.6 62.3 62.3 0 1 1 0-124.6zm.1 109a46.8 46.8 0 1 0 0-93.6 46.8 46.8 0 1 0 0 93.6z"/></svg>',
+    letterboxd: '<svg viewBox="0 0 640 512" aria-hidden="true"><path fill="currentColor" d="M521.3 128C586.9 128 640 181.1 640 246.6S586.9 365.2 521.3 365.2c-42.5 0-79.7-22.3-100.7-55.8 11.4-18.2 18-39.7 18-62.8s-6.6-44.6-18-62.8l.8-1.2c20.8-32.3 56.8-53.9 97.9-54.6l2 0zM320 128c42.5 0 79.7 22.3 100.7 55.8-11.4 18.2-18 39.7-18 62.8s6.6 44.6 18 62.8l-.8 1.2c-20.8 32.3-56.8 53.9-97.9 54.6l-2 0c-42.5 0-79.7-22.3-100.7-55.8 11.4-18.2 18-39.7 18-62.8s-6.6-44.6-18-62.8l.8-1.2c20.8-32.3 56.8-53.9 97.9-54.6l2 0zm-201.3 0c42.5 0 79.7 22.3 100.7 55.8-11.4 18.2-18 39.7-18 62.8s6.6 44.6 18 62.8l-.8 1.2c-20.8 32.3-56.8 53.9-97.9 54.6l-2 0C53.1 365.1 0 312.1 0 246.6S53.1 128 118.7 128z"/></svg>',
     swords: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m13 19 6-6"/><path d="M14.5 17.5 3.586 6.586A2 2 0 0 1 3 5.172V3h2.172a2 2 0 0 1 1.414.586L17.5 14.5"/><path d="m14.828 6.172 2.586-2.586A2 2 0 0 1 18.828 3H21v2.172a2 2 0 0 1-.586 1.414l-2.586 2.586"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/><path d="m5 14 4 4"/><path d="m5 21-2-2"/><path d="M7.5 16.5 4 20"/></svg>',
     pickaxe: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999"/><path d="M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024"/><path d="M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069"/><path d="M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z"/></svg>',
     grabcad: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.8 3.8 7.4v9.2L12 21.2l8.2-4.6V7.4L12 2.8Z"/><path d="M3.8 7.4 12 12l8.2-4.6M12 12v9.2"/></svg>'
@@ -274,6 +281,77 @@
     return '<a class="tile" href="' + esc(it.href) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + inner + '</a>';
   }
 
+  // calificaciones por estrellas: una barra por nivel, de 5★ a 1★, con su número
+  function ratingsHtml(r) {
+    var total = r.reduce(function (a, b) { return a + b; }, 0) || 1;
+    var rows = [];
+    for (var s = r.length; s >= 1; s--) {
+      var n = r[s - 1] || 0, share = n / total;
+      var label = s + ' ' + u(s === 1 ? 'star' : 'stars');
+      var pct = share.toLocaleString(lang === 'es' ? 'es-MX' : 'en-US', { style: 'percent', maximumFractionDigits: 1 });
+      rows.push('<li title="' + esc(u('ratingTip').replace('{n}', fmt(n)).replace('{s}', label).replace('{p}', pct)) + '">' +
+        '<span class="meters__stars" aria-hidden="true">' + new Array(s + 1).join('★') + '</span><span class="sr">' + esc(label) + ': </span>' +
+        '<span class="meters__track" aria-hidden="true"><span class="meters__fill" style="width:' + (share * 100).toFixed(1) + '%"></span></span>' +
+        '<span class="meters__value">' + esc(fmt(n)) + '</span></li>');
+    }
+    return '<p class="meters__title">' + esc(u('ratingsLabel')) + '</p><ul class="meters">' + rows.join('') + '</ul>';
+  }
+
+  // horas por juego: barras de más a menos, con el nombre arriba
+  function hoursHtml(list) {
+    var games = list.slice().sort(function (a, b) { return (b.value || 0) - (a.value || 0); });
+    var max = games.length ? games[0].value || 1 : 1;
+    return '<p class="meters__title">' + esc(u('hoursLabel')) + '</p><ul class="meters meters--named">' +
+      games.map(function (g) {
+        var v = fmt(g.value || 0) + ' h', w = (g.value || 0) / max * 100;
+        return '<li title="' + esc(u('hoursTip').replace('{v}', v).replace('{g}', t(g.title))) + '">' +
+          '<span class="meters__name">' + esc(t(g.title)) + '</span><span class="meters__value">' + esc(v) + '</span>' +
+          '<span class="meters__track" aria-hidden="true"><span class="meters__fill" style="width:' + w.toFixed(2) + '%' +
+          (g.value > 0 ? ';min-width:2px' : '') + '"></span></span></li>';
+      }).join('') + '</ul>';
+  }
+
+  // pantalla de tubo con la actividad reciente: logros como barra de segmentos
+  function screenHtml(sc) {
+    var games = sc.games || [];
+    if (!games.length) return '';
+    var title = t(sc.title), loc = lang === 'es' ? 'es-MX' : 'en-US';
+    return '<figure class="screen" aria-label="' + esc(title) + '"><div class="screen__glass">' +
+      '<div class="screen__head"><span>' + esc(title) + '</span>' +
+      (sc.recent != null ? '<span>' + esc(u('screenHours').replace('{h}', fmt(sc.recent))) + '</span>' : '') + '</div>' +
+      games.map(function (g) {
+        var a = g.achievements, ach = '';
+        if (a && a[1]) {
+          var segs = '';
+          for (var i = 0; i < a[1]; i++) segs += '<i' + (i < a[0] ? ' class="on"' : '') + '></i>';
+          ach = '<span class="screen__ach" title="' + esc(u('achTip').replace('{a}', a[0]).replace('{b}', a[1])) + '">' +
+            '<span class="screen__segs" aria-hidden="true">' + segs + '</span>' +
+            '<span class="screen__count">' + a[0] + '/' + a[1] + ' <small>' + esc(u('achievements')) + '</small></span></span>';
+        }
+        var last = '';
+        if (g.last) { try { last = new Date(g.last + 'T12:00:00').toLocaleDateString(loc, { day: 'numeric', month: 'short' }); } catch (e) { last = g.last; } }
+        var inner = '<span class="screen__game">' + esc(t(g.title)) + '</span>' + ach + '<span class="screen__date">' + esc(last) + '</span>';
+        return g.href ? '<a class="screen__row" href="' + esc(g.href) + '" target="_blank" rel="noopener">' + inner + '</a>'
+          : '<div class="screen__row">' + inner + '</div>';
+      }).join('') + '</div></figure>';
+  }
+
+  // tira de película de 35 mm con hasta 4 películas
+  function reelHtml(reel) {
+    var films = (reel.films || []).slice(0, 4);
+    if (!films.length) return '';
+    var title = t(reel.title);
+    return '<figure class="reel" aria-label="' + esc(title) + '"><div class="reel__strip">' +
+      '<span class="reel__holes" aria-hidden="true"></span><div class="reel__frames">' +
+      '<span class="reel__leader" aria-hidden="true">' + esc(title) + '</span>' +
+      films.map(function (f) {
+        var inner = '<span class="reel__year">' + esc(f.year || '') + '</span><span class="reel__title">' + esc(t(f.title)) + '</span>';
+        return f.href ? '<a class="reel__frame" href="' + esc(f.href) + '" target="_blank" rel="noopener">' + inner + '</a>'
+          : '<span class="reel__frame">' + inner + '</span>';
+      }).join('') +
+      '</div><span class="reel__holes" aria-hidden="true"></span></div></figure>';
+  }
+
   function renderHobbies() {
     var box = $('#hobbies-list'); if (!box) return;
     var H = (S.hobbies || []).filter(function (h) { return h.items && h.items.length; });
@@ -290,8 +368,10 @@
       return '<article class="hobby"><div class="hobby__head"><h3><span class="mark" aria-hidden="true"></span>' + esc(t(h.title)) + '</h3>' +
         (h.text ? '<p>' + esc(t(h.text)) + '</p>' : '') +
         (facts ? '<dl class="facts">' + facts + '</dl>' : '') +
+        (h.ratings ? ratingsHtml(h.ratings) : '') +
+        (h.hours ? hoursHtml(h.hours) : '') +
         (h.factsNote ? '<p class="facts__note">' + esc(t(h.factsNote)) + '</p>' : '') + '</div>' +
-        '<div class="hobby__items">' + h.items.map(tileHtml).join('') + '</div></article>';
+        '<div class="hobby__items">' + h.items.map(tileHtml).join('') + (h.reel ? reelHtml(h.reel) : '') + (h.screen ? screenHtml(h.screen) : '') + '</div></article>';
     }).join('');
   }
 
